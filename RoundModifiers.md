@@ -24,6 +24,7 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Description: A short in-game description of what the modifier does
 - Impact: How much of a change does this make to the game; `Graphics, MinorGameplay, MajorGameplay, MajorGameplay`
 - Preload: Does this modifier need to be applied before the round restarts. If no, it can be added during the "Waiting for players" lobby.
+- Alias: Alternate names that can be used in `.vote` and `mod` commands to select this modifier
 
 ### Blackout
 - Description: The lights go out, plunging the facility into darkness.
@@ -213,6 +214,7 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Details
   - All player model scales are set to (1, 1, 0), appearing as a thin line from the side.
   - Hitboxes are normal are sized normally from all sides
+  - SCP-106 and SCP-939 are not changed in this modifier as this scale value causes positioning issues with their model.
 
 ### Pills
 - Description: Painkillers give you a random effect
