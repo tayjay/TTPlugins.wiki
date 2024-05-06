@@ -123,6 +123,27 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Preloaded: No
 - Aliases: "lvlup"
 - Details
+  - Adds XP and levels to the round. These are not carried over between rounds, but do carry between lives
+  - XP is granted by taking actions in game that help yourself and your team
+  - When reaching level thresholds the player is given a random "Boost" of a rarity matching their level
+    - Level 1: Common
+    - Level 2: Uncommon
+    - Level 4: Rare
+    - Level 5: Epic
+    - Level 7: Legendary
+  - Some boosts like status effects are maintained between lives while others are temporary
+  - Boosts:
+    - Give Item: Gives the player a random item, rarity of item increases by level
+    - Give Candy: Gives a random Candy bag. Epic tier can include Pink candy
+    - Status Effect: Vitality, DamageReduction, Scp207, AntiScp207, Ghostly, SilentWalk
+    - Upgrade Keycard: Upgrades the first keycard in the players inventory
+    - No Instakill: Cannot take fatal damage if they player has not been hurt in the last 30 seconds
+    - Upgrade Weapon: Upgrades the players weapon, Weapon must not be held to update to prevent the gun leaving their hand mid-combat
+    - Change Size: Sets the players scale to 0.5, making them a harder target to hit
+    - Heal AOE: Friendly players within 5m of this player will receive slow healing, including themselves
+    - Become SCP: If certain criteria is met, a player can become SCP-3114 later in the round
+    - (SCP only) Heal: 5 tiers of healing that can overheal the player
+    - (SCP only) Appear Human: High level and late-game only, makes the SCP appear as a human model for the remainder of their life.
 
 ### MicroHIV
 - Description: Using the MicroHID drains your health.
@@ -130,6 +151,10 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Preloaded: No
 - Aliases: "microhid", "hid"
 - Details
+  - Instead of draining energy, when using the MicroHID it drains the players health 
+  - (name is a play on -IV in relation to blood, not the other thing)
+  - Slowly drains health while charging, drains quickly while firing.
+  - Gives a huge boost to the humans as multiple people can use their health pools to fire it.
 
 ### MultiBall
 - Description: All SCP Lockers are filled with SCP018s, and SCP018s spawn extra balls when thrown.
