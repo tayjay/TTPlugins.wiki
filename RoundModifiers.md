@@ -276,6 +276,8 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Aliases: "ai"
 - Details
   - Adds an AI "player" to the game. Its goal is to help the underdog team and hinder the efforts of the strongest team.
+  - Weakest team is the one with the lowest non-zero score based on the roles of those alive
+  - The strongest is the highest combined team (For example; most SCPs are 3 points, humans range from 1-3 based on their rank.)
   - It has a list of actions it can perform, ranging from harmlessly opening doors or talking through CASSIE, to turning on the Nuke.
   - AI has an aggression level which dictates how impactful of an action it can take.
   - Every minute the AI levels up and chooses a new side based on the remaining living players
@@ -283,13 +285,15 @@ The following is a list of all modifiers currently in the plugin, and details ab
     - Change the colour of lights in a room
     - Random CASSIE announcement and noises
     - Open close a random door, send an elevator
+    - Announce which zone the majority of the leading team is currently located
     - Lock a random door near a leading player, will stop 106 from walking through it if it is the target of the lock.
-    - Enable a tesla gate if a player is unfortunate enough to be in one at the time
+    - Trigger a tesla gate if a player is unfortunate enough to be in one at the time
     - Blackout a room or zone (When helping the SCP team)
     - De/Activate the Nuke (rare chance)
   - Special actions (After level 2)
-    - Will sometimes change the state of a door that a leading player has interacted with (AggressionLevel% chance)
+    - Will sometimes change the state of a door that a leading player has interacted with AggressionLevel% chance (At level 7 has a 7% change)
     - If a player on the weakest team tries to open a door and it is locked, the AI will open it for them after a short delay.
+  - Maxes at Level 10, but will continue to update it's target team every minute.
 
 ### Scp249
 - Description: SCP-249 is loose in the facility.
