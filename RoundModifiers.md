@@ -125,7 +125,7 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Details
   - Adds XP and levels to the round. These are not carried over between rounds, but do carry between lives
   - XP is granted by taking actions in game that help yourself and your team
-  - When reaching level thresholds the player is given a random "Boost" of a rarity matching their level
+  - When reaching level thresholds the player is given a random "Boost" of a rarity up to their level
     - Level 1: Common
     - Level 2: Uncommon
     - Level 4: Rare
