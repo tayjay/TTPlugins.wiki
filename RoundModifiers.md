@@ -223,12 +223,12 @@ The following is a list of all modifiers currently in the plugin, and details ab
   - Taking painkillers will give a random effect to the player along with healing like normal
   - Taking more increase the risk of negative consiquences
   - Each pill taken adds the following line to the possible roll:
-  1. Candies: Rainbow, Blue, Green, Purple, Red, Yellow
-  2. Random ongoing Positive Effect
-  3. Positive effect, Movement based effected
-  4. Positive effect, Negative effect
-  5. Positive effect, Harmful effect
-  6.#  Pink candy
+1. Candies: Rainbow, Blue, Green, Purple, Red, Yellow
+2. Random ongoing Positive Effect
+3. Positive effect, Movement based effected
+4. Positive effect, Negative effect
+5. Positive effect, Harmful effect
+6. Pink candy
 
 ### Puppies
 - Description: All SCPs are mini 939s
@@ -236,6 +236,8 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Preloaded: false
 - Aliases: "pup"
 - Details
+ - All SCP spawn as SCP-939
+ - SCP scale is set to a default 0.5x size, 750 starting HP, 500 starting Hume Shield (Configurable)
 
 ### RadioSilent
 - Description: Players cannot use the radio.
@@ -243,6 +245,7 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Preloaded: No
 - Aliases: "noradio", "silentradio"
 - Details
+  - Radios do not broadcast your voice
 
 ### Rainbow
 - Description: The lights are changing colors!
@@ -250,6 +253,7 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Preloaded: No
 - Aliases: "colour"
 - Details
+  - All lights in the facility slowly shift between different colors
 
 ### RandomSpawnSize
 - Description: Randomly changes the size of spawned players and objects.
@@ -257,6 +261,10 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Preloaded: Yes
 - Aliases: "rss"
 - Details
+  - Players and items in the world spawn with random sizes (Range configurable)
+  - Thrown projectiles and dropped items will also resize
+  - Items in lockers will only resize if mod is ran before world generation
+  - Players respawning will come back as a different size
 
 ### RogueAI
 - Description: An AI that will try to help or hinder the players based on who is currently winning.
@@ -264,6 +272,21 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Preloaded: No
 - Aliases: "ai"
 - Details
+  - Adds an AI "player" to the game. Its goal is to help the underdog team and hinder the efforts of the strongest team.
+  - It has a list of actions it can perform, ranging from harmlessly opening doors or talking through CASSIE, to turning on the Nuke.
+  - AI has an aggression level which dictates how impactful of an action it can take.
+  - Every minute the AI levels up and chooses a new side based on the remaining living players
+  - Most actions are selected and performed every 10 seconds:
+    - Change the colour of lights in a room
+    - Random CASSIE announcement and noises
+    - Open close a random door, send an elevator
+    - Lock a random door near a leading player, will stop 106 from walking through it if it is the target of the lock.
+    - Enable a tesla gate if a player is unfortunate enough to be in one at the time
+    - Blackout a room or zone (When helping the SCP team)
+    - De/Activate the Nuke (rare chance)
+  - Special actions (After level 2)
+    - Will sometimes change the state of a door that a leading player has interacted with (AggressionLevel% chance)
+    - If a player on the weakest team tries to open a door and it is locked, the AI will open it for them after a short delay.
 
 ### Scp249
 - Description: SCP-249 is loose in the facility.
@@ -271,5 +294,10 @@ The following is a list of all modifiers currently in the plugin, and details ab
 - Preloaded: No
 - Aliases: "249"
 - Details
+  - The teleporting door
+  - 2 (configurable) doors are randomly selected in the facility. The door is white and glowing. Walking into the door will teleport the player to it's connected other half.
+  - A new door is selected every 30 (configurable) seconds, in a walking pattern, each door stays in place (step time * number of doors) seconds (60 by default)
+  - Selected door must be one connecting 2 rooms, must be unlocked, and must be a normal size door
+  - Doors are selected starting in LCZ, then checking HCZ, Entrance, then surface if a door matching the required criteria is not found
 
 
