@@ -6,7 +6,8 @@ This plugin adds modifiers that apply to a single round of the game making a cha
 ### Client
 ### `.vote`
 A client command that lets the player vote for a if they want a modifier next round.
-**Usage**: `.vote <name/random>
+**Usage**: `.vote <name/random>`
+
 Using just `.vote` will display what modifier the player has voted for already if done so, and a list of all modifier names they can vote for.
 Entering the name (soft matching so don't need to enter the full name) will vote for that modifier for next round.
 Entering "random" will pick a random modifier from the list and vote for that. The user will be told what was voted for and they can run the command again if they don't like it. Votes are only counted once per player.
@@ -98,7 +99,7 @@ The following is a list of all modifiers currently in the plugin, and details ab
     - SCP-173: Revealed after teleporting
 
 ### Insurrection
-- Description: Facility Guards spawn as Chaos Insurgents.
+- Description: Facility Guards spawn as Chaos Insurgency.
 - Impact: MajorGameplay
 - Preloaded: No
 - Aliases: "ins"
