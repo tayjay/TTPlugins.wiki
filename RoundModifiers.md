@@ -332,4 +332,36 @@ The following is a list of all modifiers currently in the plugin, and details ab
   - Selected door must be one connecting 2 rooms, must be unlocked, and must be a normal size door
   - Doors are selected starting in LCZ, then checking HCZ, Entrance, then surface if a door matching the required criteria is not found
 
+### Scp507
+- Description: SCP507 has been moved to Site-02.
+- Impact: MajorGameplay
+- Preloaded: No
+- Aliases: "507", "guy"
+- Details
+  - Scp507 spawns as a normal ClassD, upon one of the following occurring their role is revealed
+    - █████, ████████, █████████, █████
+  - Upon revealing, Scp507 is teleported to a random room in their current zone with no other players.
+  - Scp507 spawns with a Flashlight and COM15 pistol for defense.
+  - Whenever one of the triggers above occur again the player will be teleported once again, dropping all held items except their flashlight and COM15
+  - Scp507 cannot die, is not counted as part of round end conditions, and wins alongside the surviving team.
 
+### WeaponStats
+- Description: Adds stats to weapons
+- Impact: MajorGamplay
+- Preloaded: Yes
+- Aliases: "stats"
+- Details
+  - All firearms have a chance to spawn with a random affix/modifier that gives it a special ability
+  - Abilities include
+    - Owner Effect On Shoot: Gives a duration stacking status effect to the owner when fired
+    - Target Effect On Shot: Gives a duration stacking status effect to a friendly or enemy target when shot
+    - Sharp: Deals extra damage, but has a very small chance to remove the owners hands when fired
+    - Slippery: Deals extra damage, has a chance that a shot will deal a lot more damage for a shot but will fly from their hands
+    - Cleansing: ████ █ ██████ ██ ██████ ██████ ████████ ██████ █ ███████ ██████, ██ ███ ██████ ████ ████ █ ██████ ██████ ████ ████
+    - Defib: ████ █████, ███ ██████ ███ ██████ ███ ███ ██████ ██ ████
+    - Clone: ███ █████ █████ ████ ███ ███ ████ ██ ███ ████ ██ ███ ████ ██████ ██ ████ ████ ████ ████ ██████ ██ █████
+    - Extra Ammo: More ammo in the clip
+    - Extra Damage: Deal more damage on shot
+    - Instant Reload: Pressing reload will immediately consume ammo from reserve and fill the gun as much as possible
+    - Danger: Pressing the Inspect key will display a warning depending on how many rooms away a player is from an enemy.
+  - More abilities will be included as they are implemented or discovered by players
