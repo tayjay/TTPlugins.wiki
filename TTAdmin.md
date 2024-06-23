@@ -1,0 +1,133 @@
+# Introduction
+This plugin adds remote management and monitoring capabilities to SCP:SL. For verified servers, Northwood does provide a centralized capability for this as well, but more limited. The idea for this plugin is to allow someone to setup 'remote-remote' admin features.
+
+This plugin is meant for technical users, giving raw API access to the game. If you're looking for something that works out of the box for server management I suggest the plugin CedMod.
+
+### Features:
+- Adds a RESTful API to the game, allowing an authorized individual to query and manage the server remotely
+- Adds a WebSocket Server to the game, allowing for real-time EXILED event monitoring from afar.
+
+## REST API
+
+Adds Endpoints to work with the server remotely. Anything that can send GET and POST requests should allow someone to manage their server. For testing I suggest the tools Postman and Insomnia.
+
+### Connecting
+To connect to your server you will want to setup your ports and hostname, but this is the default setup
+
+`GET/POST http://127.0.0.1:8080/ENDPOINT`
+
+### `GET /tps`
+- Query: None
+- Response:
+`{ 'Tps': # }`
+
+### `POST /command`
+
+### `GET /player`
+- Query: `?id=#` or `?name=STRING`
+
+### `GET /player/all`
+
+### `GET /cassiewords`
+
+### `GET /facility`
+- Query
+- Response
+- Note: This is a relatively large query, about 80KB
+
+### `GET /playercount`
+
+### `GET /room`
+- Query: `?name=STRING`
+
+### `GET /round`
+
+### `POST /round`
+
+### `POST /lobby`
+
+
+
+## WebSockets
+
+Connect using `ws://127.0.0.1:8081`
+
+To make use of the connection you need to subscribe to 1 or more event streams. You can subscribe to these events by sending a JSON encoded messages after connecting using the following format:
+```json
+{
+   "subscribe": [
+      "name_one",
+      "name_two",
+      "name_x"
+   ]
+}
+```
+If you don't mind the noise, and want everything send this instead
+```json
+{
+   "subscribe": [
+      "*"
+   ]
+}
+```
+If you want to stop listening to one or more events you can send this, note you currently can't unsubscribe from individual events if you subscribe to "*"
+```json
+{
+   "unsubscribe": [
+      "name_one",
+      "name_two",
+      "name_x"
+   ]
+}
+```
+
+### Events
+- `round_start`
+  - The round has started
+- `spawned`
+  - A player has spawned/changed roles
+- `kicked`
+  - A player has been kicked from the game
+- `banned`
+  - A player has been banned
+- `joined`
+  - A player has joined the server
+- `left`
+  - A player has left the server
+- `hurt`
+  - A player has been hurt
+- `died`
+  - A player has died
+- `changed_item`
+  - A player has changed their held item
+- `interacting_door`
+  - A player has tried to open/close a door
+- `interacting_elevator`
+  - A player has tried to cycle an elevator
+- `waiting_for_players`
+  - The server is ready to accept players
+- `round_ended`
+  - The round has completed
+- `round_restarting`
+  - The round is restarting, kicking players and regenerating the map
+- `generated`
+  - The game map has finished generating
+- `warhead_starting`
+  - The warhead as been activated
+- `warhead_stopping`
+  - The warhead has been stopped
+- `warhead_detonated`
+  - The warhead has detonated
+- `remote_admin_command_executed`
+  - The server has processed and is returning the result of a RemoteAdmin command
+- `console_event_executed`
+  - Responding to local admin command
+- `player_game_console_command_executed`
+  - The server is responding to the player's `~` command
+- `engaging_generator`
+  - A generator has completed its countdown and is now active
+- `starting_generator`
+  - A player is turning on a generator
+- `stopping_generator`
+  - A player is turning off a generator
+
