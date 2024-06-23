@@ -7,6 +7,15 @@ This plugin is meant for technical users, giving raw API access to the game. If 
 - Adds a RESTful API to the game, allowing an authorized individual to query and manage the server remotely
 - Adds a WebSocket Server to the game, allowing for real-time EXILED event monitoring from afar.
 
+## Authorization
+All connections to this plugin require an API key in the HTTP header. You need to send the following header alongside all connections to the server, otherwise your connection will be dropped with a 401 response:
+```
+API-Key: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+```
+You API key is currently stored in the EXILED config file for your server. After the plugin has been ran once it will generate a new random key under the entry: `t_t_admin -> api_key`. Keep this secret at all times, only entering into systems you trust. This key gives full, unfettered access to your server.
+
+If you believe your key has been compromised, shutdown your server, in the EXILED config delete the entire line starting with `api_key`, and relaunch. A new key will be generated.
+
 ## REST API
 
 Adds Endpoints to work with the server remotely. Anything that can send GET and POST requests should allow someone to manage their server. For testing I suggest the tools Postman and Insomnia.
@@ -51,6 +60,12 @@ To connect to your server you will want to setup your ports and hostname, but th
 ## WebSockets
 
 Connect using `ws://127.0.0.1:8081`
+
+For testing, try using Postman.
+
+!!! **Note**: The WebSocket headers on this currently have issues with strict parsing requirements, such as those used by NodeJS `ws` library. Use the appropriate method for your system to disable strict http parsing or you may see errors about invalid characters in the response header.
+
+### Subscribing
 
 To make use of the connection you need to subscribe to 1 or more event streams. You can subscribe to these events by sending a JSON encoded messages after connecting using the following format:
 ```json
