@@ -26,34 +26,45 @@ To connect to your server you will want to setup your ports and hostname, but th
 `GET/POST http://127.0.0.1:8080/ENDPOINT`
 
 ### `GET /tps`
+Gets the current TPS of the server
 - Query: None
 - Response:
 `{ 'Tps': # }`
 
 ### `POST /command`
+Execute a command remotely
 
 ### `GET /player`
+Get information about a specified player
 - Query: `?id=#` or `?name=STRING`
 
 ### `GET /player/all`
+Get information about all players on the server
 
 ### `GET /cassiewords`
+Return the list of all words that CASSIE is able to say
 
 ### `GET /facility`
+Get a JSON representation of the facility layout, including all rooms
 - Query
 - Response
 - Note: This is a relatively large query, about 80KB
 
 ### `GET /playercount`
+Get a count of how many players are connected to the server
 
 ### `GET /room`
+Get information about a room based on its name, which can be found through the Player or Door data objects
 - Query: `?name=STRING`
 
 ### `GET /round`
+Get information about the current round
 
 ### `POST /round`
+Interact with the current round
 
 ### `POST /lobby`
+Interact with the lobby state
 
 
 
