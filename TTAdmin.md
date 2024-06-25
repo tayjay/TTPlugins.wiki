@@ -150,7 +150,7 @@ If you want to stop listening to one or more events you can send this, note you 
   - The warhead has detonated
 - `remote_admin_command_executed`
   - The server has processed and is returning the result of a RemoteAdmin command
-- `console_event_executed`
+- `console_command_executed`
   - Responding to local admin command
 - `player_game_console_command_executed`
   - The server is responding to the player's `~` command
