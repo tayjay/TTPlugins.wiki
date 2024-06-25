@@ -112,6 +112,10 @@ If you want to stop listening to one or more events you can send this, note you 
 ```
 
 ### Events
+Note: These event messages are broadcast 1 game tick after they occur and cannot be directly modified. All object states returned will be what they are after the event has occured. For example, if someone attempts to change their held item and it is canceled, the PlayerData object will show they still have the old item. To interact or confirm the current state of the game use the appropriate REST API endpoint to do so.
+
+Use these event names in the Subscribe message above to be notified when they occur.
+
 - `round_start`
   - The round has started
 - `spawned`
