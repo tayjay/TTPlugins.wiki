@@ -12,6 +12,8 @@ All connections to this plugin require an API key in the HTTP header. You need t
 ```
 API-Key: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 ```
+For compatibility with systems that don't support custom Headers in Web Socket connections (I'm looking at you Javascript) the API key can alternatively be included in the connection string, see WebSockets section below.
+
 You API key is currently stored in the EXILED config file for your server. After the plugin has been ran once it will generate a new random key under the entry: `t_t_admin -> api_key`. Keep this secret at all times, only entering into systems you trust. This key gives full, unfettered access to your server.
 
 If you believe your key has been compromised, shutdown your server, in the EXILED config delete the entire line starting with `api_key`, and relaunch. A new key will be generated.
@@ -70,7 +72,9 @@ Interact with the lobby state
 
 ## WebSockets
 
-Connect using `ws://127.0.0.1:8081`
+Connect using `ws://127.0.0.1:8081`.
+
+If you cannot use Custom Headers connect with this instead: `ws://127.0.0.1:8081?API-Key=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`
 
 For testing, try using Postman.
 
