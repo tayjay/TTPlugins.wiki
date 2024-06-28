@@ -7,6 +7,10 @@ This plugin is meant for technical users, giving raw API access to the game. If 
 - Adds a RESTful API to the game, allowing an authorized individual to query and manage the server remotely
 - Adds a WebSocket Server to the game, allowing for real-time EXILED event monitoring from afar.
 
+Both of these features are disabled by default. They can be enabled in the TTAdmin area of the EXILED configs. They are disabled to make it an opt-in feature rather than the default to minimize server performance impact and opening security holes.
+
+Before enabling the features also make sure to close inbound traffic to your server on the required ports to all traffic except sources you trust (Default is 8080 and 8081).
+
 ## Authorization
 All connections to this plugin require an API key in the HTTP header. You need to send the following header alongside all connections to the server, otherwise your connection will be dropped with a 401 response:
 ```
@@ -15,6 +19,8 @@ API-Key: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 For compatibility with systems that don't support custom Headers in Web Socket connections (I'm looking at you Javascript) the API key can alternatively be included in the connection string, see WebSockets section below.
 
 You API key is currently stored in the EXILED config file for your server. After the plugin has been ran once it will generate a new random key under the entry: `t_t_admin -> api_key`. Keep this secret at all times, only entering into systems you trust. This key gives full, unfettered access to your server.
+
+The key location will be changed to a more secure one later. The Config file is accessible by other plugins.
 
 If you believe your key has been compromised, shutdown your server, in the EXILED config delete the entire line starting with `api_key`, and relaunch. A new key will be generated.
 
